@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentStack</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Add new CSS for enhanced features -->
+    <link rel="stylesheet" href="enhanced-features.css">
+</head>
+<body>
+    <div id="app" class="fade-app">
+        <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>StudentStack</h1>
+            </div>
+            <p class="subtitle">AI-powered tools for student projects</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <button class="nav-btn active" data-section="idea-generator">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Project Ideas</span>
+                    </button>
+                    <button class="nav-btn" data-section="project-planner">
+                        <i class="fas fa-tasks"></i>
+                        <span>Project Planner</span>
+                    </button>
+                    <button class="nav-btn" data-section="code-generator">
+                        <i class="fas fa-code"></i>
+                        <span>Code Generator</span>
+                    </button>
+                    <button class="nav-btn" data-section="skill-booster">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Skill Booster</span>
+                    </button>
+                    <button class="nav-btn" data-section="portfolio-generator">
+                        <i class="fas fa-file-code"></i>
+                        <span>Portfolio Generator</span>
+                    </button>
+                </nav>
+                
+                <div class="api-status">
+                    <div class="status-indicator" id="apiStatus">
+                        <div class="status-dot"></div>
+                        <span>Connecting...</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <section class="content-area">
+                <!-- Project Idea Generator -->
+                <div id="idea-generator" class="content-section active">
+                    <h2><i class="fas fa-lightbulb"></i> AI Project Idea Generator</h2>
+                    <div class="card">
+                        <div class="input-group">
+                            <label for="projectDomain">Project Domain</label>
+                            <select id="projectDomain" class="input-field">
+                                <option value="">Select a domain</option>
+                            </select>
+                            <button id="generateIdeas" class="btn btn-primary ripple">
+                                <i class="fas fa-magic"></i> Generate Ideas
+                            </button>
+                        </div>
+                        
+                        <div class="loading" id="ideaLoading" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Generating awesome project ideas...</p>
+                        </div>
+                        
+                        <div class="ideas-container" id="ideasContainer">
+                            <!-- Ideas will be populated here -->
+                            <div class="placeholder">
+                                <i class="fas fa-lightbulb"></i>
+                                <h3>No ideas generated yet</h3>
+                                <p>Select a domain and click "Generate Ideas" to get AI-powered project suggestions!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Planner -->
+                <div id="project-planner" class="content-section">
+                    <h2><i class="fas fa-tasks"></i> AI Project Planner</h2>
+                    <div class="card">
+                        <div class="input-group">
+                            <label for="projectType">Project Type</label>
+                            <input type="text" id="projectType" class="input-field" placeholder="e.g., Web Application, Machine Learning Model, Mobile App">
+                            <button id="generatePlan" class="btn btn-primary ripple">
+                                <i class="fas fa-calendar-alt"></i> Generate Plan
+                            </button>
+                        </div>
+                        
+                        <div class="loading" id="planLoading" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Creating your project plan...</p>
+                        </div>
+                        
+                        <!-- Enhanced Project Roadmap Visualizer -->
+                        <div class="roadmap-container" id="roadmapContainer" style="display: none;">
+                            <div class="section-header">
+                                <h3><i class="fas fa-road"></i> Project Roadmap</h3>
+                                <div class="status-filters">
+                                    <button class="status-filter-btn active" data-status="all">All</button>
+                                    <button class="status-filter-btn" data-status="not-started">Not Started</button>
+                                    <button class="status-filter-btn" data-status="in-progress">In Progress</button>
+                                    <button class="status-filter-btn" data-status="completed">Completed</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Milestone Timeline -->
+                            <div class="milestone-timeline" id="milestoneTimeline">
+                                <!-- Timeline will be generated here -->
+                            </div>
+                            
+                            <!-- Animated Gantt Chart -->
+                            <div class="enhanced-gantt-container">
+                                <h4><i class="fas fa-chart-gantt"></i> Visual Timeline</h4>
+                                <div class="gantt-chart-enhanced" id="ganttChartEnhanced">
+                                    <!-- Enhanced Gantt will be generated here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="plan-container">
+                            <div class="plan-section">
+                                <h3>Task Board</h3>
+                                <div class="task-board">
+                                    <div class="task-column" data-stage="planning">
+                                        <h4>Planning <span class="task-count">0</span></h4>
+                                        <div class="task-list" id="planningTasks"></div>
+                                        <button class="add-task-btn">+ Add Task</button>
+                                    </div>
+                                    <div class="task-column" data-stage="development">
+                                        <h4>Development <span class="task-count">0</span></h4>
+                                        <div class="task-list" id="developmentTasks"></div>
+                                        <button class="add-task-btn">+ Add Task</button>
+                                    </div>
+                                    <div class="task-column" data-stage="testing">
+                                        <h4>Testing <span class="task-count">0</span></h4>
+                                        <div class="task-list" id="testingTasks"></div>
+                                        <button class="add-task-btn">+ Add Task</button>
+                                    </div>
+                                    <div class="task-column" data-stage="documentation">
+                                        <h4>Documentation <span class="task-count">0</span></h4>
+                                        <div class="task-list" id="documentationTasks"></div>
+                                        <button class="add-task-btn">+ Add Task</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="plan-section">
+                                <h3>Timeline (Gantt Chart)</h3>
+                                <div class="gantt-container" id="ganttChart">
+                                    <!-- Gantt chart will be generated here -->
+                                    <div class="placeholder">
+                                        <i class="fas fa-chart-gantt"></i>
+                                        <p>Generate a project plan to see the timeline</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Generator -->
+                <div id="code-generator" class="content-section">
+                    <h2><i class="fas fa-code"></i> AI Code Generator</h2>
+                    <div class="card">
+                        <div class="input-group">
+                            <div class="input-row">
+                                <div class="input-col">
+                                    <label for="codeLanguage">Language</label>
+                                    <select id="codeLanguage" class="input-field">
+                                        <option value="">Select language</option>
+                                    </select>
+                                </div>
+                                <div class="input-col">
+                                    <label for="codePrompt">What do you want to build?</label>
+                                    <input type="text" id="codePrompt" class="input-field" placeholder="e.g., a calculator in Python, a todo list in JavaScript">
+                                </div>
+                            </div>
+                            <button id="generateCode" class="btn btn-primary ripple">
+                                <i class="fas fa-code"></i> Generate Code
+                            </button>
+                        </div>
+                        
+                        <div class="loading" id="codeLoading" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Generating code...</p>
+                        </div>
+                        
+                        <div class="code-output" id="codeOutput">
+                            <div class="code-header">
+                                <span id="codeLanguageLabel">No language selected</span>
+                                <div class="code-actions">
+                                    <button id="explainCode" class="btn btn-secondary" disabled>
+                                        <i class="fas fa-info-circle"></i> Explain Code
+                                    </button>
+                                    <button id="improveCode" class="btn btn-secondary" disabled>
+                                        <i class="fas fa-wand-magic-sparkles"></i> Improve
+                                    </button>
+                                    <button id="copyCode" class="btn btn-secondary" disabled>
+                                        <i class="fas fa-copy"></i> Copy
+                                    </button>
+                                </div>
+                            </div>
+                            <pre id="codeContent"><code>// Your generated code will appear here</code></pre>
+                        </div>
+                        
+                        <!-- Code Explanation Section -->
+                        <div class="code-explanation" id="codeExplanation" style="display: none; margin-top: 20px;">
+                            <h4><i class="fas fa-info-circle"></i> Code Explanation</h4>
+                            <div class="explanation-content" id="explanationContent">
+                                <!-- Explanation will be populated here -->
+                                <div class="placeholder">
+                                    <p>Click "Explain Code" to get an AI explanation of the generated code</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Booster -->
+                <div id="skill-booster" class="content-section">
+                    <h2><i class="fas fa-chart-line"></i> AI Skill Booster</h2>
+                    <div class="card">
+                        <div class="input-group">
+                            <div class="input-row">
+                                <div class="input-col">
+                                    <label for="skillDomain">Domain</label>
+                                    <input type="text" id="skillDomain" class="input-field" placeholder="e.g., Web Development, Data Science">
+                                </div>
+                                <div class="input-col">
+                                    <label for="skillInterest">Interest (Optional)</label>
+                                    <input type="text" id="skillInterest" class="input-field" placeholder="e.g., Frontend, Machine Learning">
+                                </div>
+                            </div>
+                            <button id="getSkills" class="btn btn-primary ripple">
+                                <i class="fas fa-graduation-cap"></i> Get Recommendations
+                            </button>
+                        </div>
+                        
+                        <div class="loading" id="skillLoading" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Finding the best learning path...</p>
+                        </div>
+                        
+                        <!-- Skill Learning Mode -->
+                        <div class="learning-mode" id="learningMode" style="display: none;">
+                            <div class="learning-header">
+                                <h3><i class="fas fa-graduation-cap"></i> Weekly Learning Plan</h3>
+                                <div class="week-selector">
+                                    <button id="prevWeek" class="week-nav-btn"><i class="fas fa-chevron-left"></i></button>
+                                    <span id="currentWeek">Week 1</span>
+                                    <button id="nextWeek" class="week-nav-btn"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            
+                            <div class="weekly-plan" id="weeklyPlan">
+                                <!-- Weekly plan will be generated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="skills-container" id="skillsContainer">
+                            <!-- Skills will be populated here -->
+                            <div class="placeholder">
+                                <i class="fas fa-graduation-cap"></i>
+                                <h3>No recommendations yet</h3>
+                                <p>Enter a domain to get personalized skill recommendations!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Generator -->
+                <div id="portfolio-generator" class="content-section">
+                    <h2><i class="fas fa-file-code"></i> AI Portfolio Generator</h2>
+                    <div class="card">
+                        <form id="portfolioForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="portfolioName">Full Name *</label>
+                                    <input type="text" id="portfolioName" class="input-field" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="portfolioEmail">Email *</label>
+                                    <input type="email" id="portfolioEmail" class="input-field" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="portfolioContact">Contact Number</label>
+                                    <input type="text" id="portfolioContact" class="input-field">
+                                </div>
+                                <div class="form-group">
+                                    <label for="portfolioCollege">College/University *</label>
+                                    <input type="text" id="portfolioCollege" class="input-field" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="portfolioSemester">Semester/Year *</label>
+                                    <input type="text" id="portfolioSemester" class="input-field" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="portfolioDescription">About You *</label>
+                                    <textarea id="portfolioDescription" class="input-field" rows="3" required placeholder="Brief introduction about yourself, your skills, and interests"></textarea>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="portfolioTechStack">Tech Stack (comma-separated) *</label>
+                                    <input type="text" id="portfolioTechStack" class="input-field" required placeholder="e.g., Python, JavaScript, React, Node.js">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="portfolioProjects">Projects (one per line: Project Name - Description - Link)</label>
+                                    <textarea id="portfolioProjects" class="input-field" rows="4" placeholder="Smart Chatbot - AI chatbot for students - https://github.com/you/chatbot
+Student Portal - Web portal for college - https://github.com/you/portal"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="portfolioGithub">GitHub Profile</label>
+                                    <input type="url" id="portfolioGithub" class="input-field">
+                                </div>
+                                <div class="form-group">
+                                    <label for="portfolioLinkedin">LinkedIn Profile</label>
+                                    <input type="url" id="portfolioLinkedin" class="input-field">
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" id="generatePortfolio" class="btn btn-primary ripple">
+                                    <i class="fas fa-magic"></i> Generate Portfolio
+                                </button>
+                                <button type="button" id="downloadPortfolio" class="btn btn-secondary" disabled>
+                                    <i class="fas fa-download"></i> Download HTML
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div class="loading" id="portfolioLoading" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Creating your portfolio...</p>
+                        </div>
+                        
+                        <div class="portfolio-preview" id="portfolioPreview">
+                            <div class="placeholder">
+                                <i class="fas fa-file-code"></i>
+                                <h3>Portfolio Preview</h3>
+                                <p>Fill the form and generate your portfolio to see a preview here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>StudentStack &copy; 2025</p>
+            <p class="api-info">Made By Team RuntimeTerrors</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Modal for adding tasks -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <h3>Add New Task</h3>
+            <div class="form-group">
+                <label for="taskTitle">Task Title</label>
+                <input type="text" id="taskTitle" class="input-field">
+            </div>
+            <div class="form-group">
+                <label for="taskDescription">Description</label>
+                                <textarea id="taskDescription" class="input-field" rows="3"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button id="cancelTask" class="btn btn-secondary">Cancel</button>
+                <button id="saveTask" class="btn btn-primary">Add Task</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</div>
+</body>
+</html>
